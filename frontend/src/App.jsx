@@ -4,6 +4,7 @@ import JoinRoom from './components/JoinRoom';
 import Sidebar from './components/Sidebar';
 import MapComponent from './components/MapComponent';
 import Chat from './components/Chat';
+const api_url = process.env.BACKEND_URL;
 
 // Helper for frontend distance calc (since we switched to broadcasting raw positions for simplicity)
 const calculateDistance = (lat1, lon1, lat2, lon2) => {
@@ -28,7 +29,7 @@ const calculateETA = (distanceKm) => {
   return `${hours}h ${mins}m`;
 };
 
-const socket = io('http://localhost:5000');
+const socket = io(api_url);
 
 function App() {
   const [isJoined, setIsJoined] = useState(false);
