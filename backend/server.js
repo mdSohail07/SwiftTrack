@@ -5,7 +5,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
 
-const locationRoutes = require('./routes/locationRoutes');
+const authRoutes = require('./routes/authRoutes');
 const socketHandlers = require('./socketHandlers');
 
 const app = express();
@@ -15,7 +15,7 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
-app.use('/api/location', locationRoutes);
+app.use('/api/auth', authRoutes);
 
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -26,14 +26,14 @@ const io = new Server(server, {
 });
 
 // Database Connection
-mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/where-to-deliever')
+mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/swifttrack_db')
     .then(() => console.log('MongoDB connected'))
     .catch(err => console.error('MongoDB connection error:', err));
 
 // Socket Handlers
 socketHandlers(io);
 
-const PORT = process.env.PORT || 5000;
+const PORT = 5001; // Using 5001 to avoid zombie process on 5000
 
 server.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
